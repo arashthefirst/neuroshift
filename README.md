@@ -21,7 +21,7 @@ NeuroShift allows developers to focus on neural network architecture rather than
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/arashthefirst/neuroshift.git
 cd neuroshift
 pip install -e .
 ```
