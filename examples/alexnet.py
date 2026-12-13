@@ -28,7 +28,7 @@ def train_alexnet(train_images, train_labels) -> Network:
         >> FCLayer(10)
 
         >> Network()
-        << Network.TrainingConfig(epochs=5, batch_size=32)
+        << Network.TrainingConfig(epochs=10, batch_size=32)
         << (train_images, train_labels)
         >> MODEL_PATH
     )
