@@ -1,17 +1,15 @@
-# Run tests
-python -m pytest tests/ -v
+-r requirements.txt
 
-# Measure test coverage
-python -m pytest --cov=neuroshift tests/
+# Testing
+pytest
+pytest-cov
 
-# Check code quality
-ruff check .
+# Code quality
+ruff
 
-# Format code
-ruff format .
+# Visualization
+matplotlib
 
-# Build the distribution
-python -m build
-
-# Validate distribution packages
-twine check dist/*
+# Packaging
+build
+twine
