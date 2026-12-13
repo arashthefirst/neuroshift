@@ -1,6 +1,8 @@
 import tensorflow as tf
 import numpy as np
 from PIL import Image
+
+from bottleresblock import BottleneckResidualBlock
 from resblock import ResidualBlock
 
 __version__ = "0.1.0"
@@ -213,5 +215,26 @@ class ResidualLayer(NNLayer):
             ResidualBlock(
                 num_filter=num_filter,
                 stride=stride
+            )
+        )
+
+
+class BottleneckResidualLayer(NNLayer):
+
+    def __init__(
+            self,
+            num_filter: int,
+            kernel_size: tuple[int, int] = (3, 3),
+            stride: int = 1,
+            expansion: int = 4
+    ):
+        super().__init__()
+
+        self.layers.append(
+            BottleneckResidualBlock(
+                num_filter=num_filter,
+                kernel_size=kernel_size,
+                stride=stride,
+                expansion=expansion
             )
         )
