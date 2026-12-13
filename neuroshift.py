@@ -3,6 +3,8 @@ import numpy as np
 from PIL import Image
 
 __version__ = "0.1.0"
+
+
 class Network:
     class TrainingConfig:
         def __init__(self, epochs=5,
@@ -143,6 +145,16 @@ class FCLayer(NNLayer):
         self.layers.append(self.dense)
 
 
+class DropoutLayer(NNLayer):
+
+    def __init__(self, rate: float = 0.5):
+        super().__init__()
+
+        self.layers.append(
+            tf.keras.layers.Dropout(rate=rate)
+        )
+
+
 class DepthwiseSeparableConvLayer(NNLayer):
 
     def __init__(self, num_filter: int,
@@ -189,6 +201,3 @@ class GlobalAveragePoolingLayer(NNLayer):
         self.layers.append(
             tf.keras.layers.GlobalAveragePooling2D()
         )
-
-
-
