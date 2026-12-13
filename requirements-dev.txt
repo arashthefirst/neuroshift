@@ -1,0 +1,17 @@
+# Run tests
+python -m pytest tests/ -v
+
+# Measure test coverage
+python -m pytest --cov=neuroshift tests/
+
+# Check code quality
+ruff check .
+
+# Format code
+ruff format .
+
+# Build the distribution
+python -m build
+
+# Validate distribution packages
+twine check dist/*
