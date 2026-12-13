@@ -222,8 +222,8 @@ NeuroShift focuses on simplicity, layer composition and developer productivity.
 - [x] Model inference
 - [x] Standard CNN architecture
 - [x] MobileNet-style architecture
-- [ ] Residual connections
-- [ ] ResNet architecture
+- [X] Residual connections
+- [X] ResNet architecture
 - [ ] Inception architecture
 - [ ] Parallel branches
 - [ ] Autoencoders
