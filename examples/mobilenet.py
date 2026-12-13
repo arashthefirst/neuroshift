@@ -1,19 +1,15 @@
-import numpy as np
 from pathlib import Path
+
+import numpy as np
+
+from fashion_mnist import load_fashion_mnist
 from neuroshift import (
-    Network,
     ConvLayer,
     DepthwiseSeparableConvLayer,
     GlobalAveragePoolingLayer,
     FCLayer
 )
-import numpy as np
-import tensorflow as tf
-import matplotlib.pyplot as plt
-from PIL import Image
 from neuroshift import Network
-
-from fashion_mnist import load_fashion_mnist
 
 
 def train(train_images, train_labels) -> Network:
