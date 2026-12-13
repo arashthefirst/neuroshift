@@ -1,6 +1,7 @@
 import tensorflow as tf
 import numpy as np
 from PIL import Image
+from resblock import ResidualBlock
 
 __version__ = "0.1.0"
 
@@ -200,4 +201,17 @@ class GlobalAveragePoolingLayer(NNLayer):
 
         self.layers.append(
             tf.keras.layers.GlobalAveragePooling2D()
+        )
+
+
+class ResidualLayer(NNLayer):
+
+    def __init__(self, num_filter: int, stride: int = 1):
+        super().__init__()
+
+        self.layers.append(
+            ResidualBlock(
+                num_filter=num_filter,
+                stride=stride
+            )
         )
