@@ -1,7 +1,5 @@
 from pathlib import Path
 
-import numpy as np
-
 from neuroshift import *
 from fashion_mnist import load_fashion_mnist
 

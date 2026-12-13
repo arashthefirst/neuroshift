@@ -2,9 +2,8 @@ import numpy as np
 import tensorflow as tf
 import pytest
 
-from neuroshift import (
+from src.neuroshift import (
     Network,
-    NNLayer,
     ConvLayer,
     MaxPoolingLayer,
     FlattenLayer,

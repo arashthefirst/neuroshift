@@ -38,20 +38,20 @@ pip install -e .
 ### Build, train and save a CNN
 
 ```python
-from neuroshift import *
+from src.neuroshift import *
 
 network = (
-    ConvLayer(32, (3, 3))
-    >> MaxPoolingLayer()
-    >> ConvLayer(64, (3, 3))
-    >> MaxPoolingLayer()
-    >> FlattenLayer()
-    >> FCLayer(128, activation="relu")
-    >> FCLayer(10)
-    >> Network()
-    << Network.TrainingConfig(epochs=5, batch_size=32)
-    << (train_images, train_labels)
-    >> "cnn.keras"
+        ConvLayer(32, (3, 3))
+        >> MaxPoolingLayer()
+        >> ConvLayer(64, (3, 3))
+        >> MaxPoolingLayer()
+        >> FlattenLayer()
+        >> FCLayer(128, activation="relu")
+        >> FCLayer(10)
+        >> Network()
+        << Network.TrainingConfig(epochs=5, batch_size=32)
+        << (train_images, train_labels)
+        >> "cnn.keras"
 )
 ```
 

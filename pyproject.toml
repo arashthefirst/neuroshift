@@ -1,41 +1,18 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "neuroshift"
 version = "0.1.0"
-description = "An operator-based neural network framework built on TensorFlow"
+description = "A declarative neural network API built on TensorFlow"
 readme = "README.md"
 requires-python = ">=3.10"
 
-authors = [
-    {name = "Arash Kayedpour"}
-]
-
-keywords = [
-    "tensorflow",
-    "keras",
-    "deep-learning",
-    "neural-networks",
-    "cnn",
-    "mobilenet",
-    "dsl"
-]
-
 dependencies = [
-    "tensorflow>=2.11",
-    "numpy",
-    "pillow"
+    "tensorflow",
+    "numpy"
 ]
 
-[project.optional-dependencies]
-dev = [
-    "pytest",
-    "matplotlib",
-    "build",
-    "twine"
-]
-
-[tool.setuptools]
-py-modules = ["neuroshift"]
+[tool.setuptools.packages.find]
+where = ["src"]
