@@ -3,42 +3,42 @@ from pathlib import Path
 from nn.neuroshift import *
 
 
-def train(train_images, train_labels, model_path, epochs=5, batch_size=32) -> Network:
+def train(train_images, train_labels, model_path, epochs=5, batch_size=32, num_classes=10) -> Network:
     return (
         # Block 1
-            Conv(16, (3, 3))
-            >> Conv(16, (3, 3))
-            >> MaxPooling()
+            ConvLayer(16, (3, 3))
+            >> ConvLayer(16, (3, 3))
+            >> MaxPoolingLayer()
 
             # Block 2
-            >> Conv(32, (3, 3))
-            >> Conv(32, (3, 3))
-            >> MaxPooling()
+            >> ConvLayer(32, (3, 3))
+            >> ConvLayer(32, (3, 3))
+            >> MaxPoolingLayer()
 
             # Block 3
-            >> Conv(64, (3, 3))
-            >> Conv(64, (3, 3))
-            >> Conv(64, (3, 3))
-            >> MaxPooling()
+            >> ConvLayer(64, (3, 3))
+            >> ConvLayer(64, (3, 3))
+            >> ConvLayer(64, (3, 3))
+            >> MaxPoolingLayer()
 
             # Block 4
-            >> Conv(128, (3, 3))
-            >> Conv(128, (3, 3))
-            >> Conv(128, (3, 3))
-            >> MaxPooling()
+            >> ConvLayer(128, (3, 3))
+            >> ConvLayer(128, (3, 3))
+            >> ConvLayer(128, (3, 3))
+            >> MaxPoolingLayer()
 
             # Block 5
-            >> Conv(128, (3, 3))
-            >> Conv(128, (3, 3))
-            >> Conv(128, (3, 3))
+            >> ConvLayer(128, (3, 3))
+            >> ConvLayer(128, (3, 3))
+            >> ConvLayer(128, (3, 3))
 
             # Classification
-            >> Flatten()
-            >> FullyConnected(256, activation="relu")
-            >> Dropout(0.5)
-            >> FullyConnected(128, activation="relu")
-            >> Dropout(0.5)
-            >> FullyConnected(10)
+            >> FlattenLayer()
+            >> FCLayer(256, activation="relu")
+            >> DropoutLayer(0.5)
+            >> FCLayer(128, activation="relu")
+            >> DropoutLayer(0.5)
+            >> FCLayer(10)
 
             >> Network()
             << Network.TrainingConfig(epochs=epochs, batch_size=batch_size)
