@@ -7,7 +7,7 @@ from neuroshift import (
 from neuroshift import Network
 
 
-def train(train_images, train_labels,model_name) -> Network:
+def train(train_images, train_labels, model_path, epochs=5, batch_size=32) -> Network:
    return (
             ConvLayer(32, (3, 3))
             >> DepthwiseSeparableConvLayer(64)
@@ -18,7 +18,7 @@ def train(train_images, train_labels,model_name) -> Network:
             >> GlobalAveragePoolingLayer()
             >> FCLayer(10)
             >> Network()
-            << Network.TrainingConfig(epochs=5, batch_size=32)
+            << Network.TrainingConfig(epochs=epochs, batch_size=batch_size)
             << (train_images, train_labels)
-            >> model_name
+            >> model_path
     )
