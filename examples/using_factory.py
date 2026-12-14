@@ -9,14 +9,14 @@ from nn.neuroshift import Network
     test_images, test_labels
 ) = load_fashion_mnist()
 
-model_path = r"C:\alex.keras"
+model_path = r"C:\Users\arash\Downloads\resnet50.keras"
 if Path(model_path).exists():
     network = Network() << model_path
 else:
-    network = train(ALEX_NET, train_images, train_labels, model_path, epochs=10, batch_size=64)
+    network = train(RESNET50, train_images, train_labels, model_path, epochs=10, batch_size=32)
     print("Failed to save model.")
 
+prediction = network(test_images[0:100])
 
-prediction = network(test_images[0:1])
 print(np.argmax(prediction))
-print((test_labels[0:1][0]))
+print((test_labels[0:100]))
