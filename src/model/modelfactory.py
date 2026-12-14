@@ -1,10 +1,10 @@
-import alexnet
-import mobilenet_v1
-import resnet18
-import resnet34
-import resnet50
-import vgg16
-import vgg19
+import model.alexnet as alexnet
+import model.mobilenet_v1 as mobilenet_v1
+import model.resnet18 as resnet18
+import model.resnet34 as resnet34
+import model.resnet50 as resnet50
+import model.vgg16 as vgg16
+import model.vgg19 as vgg19
 
 ALEX_NET = "alexnet"
 MOBILE_NET_V1 = "mobilenet_v1"
