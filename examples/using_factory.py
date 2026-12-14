@@ -9,7 +9,7 @@ from nn.neuroshift import Network
     test_images, test_labels
 ) = load_fashion_mnist()
 
-model_path = r"C:\Users\arash\Downloads\alex.keras"
+model_path = r"C:\alex.keras"
 if Path(model_path).exists():
     network = Network() << model_path
 else:
