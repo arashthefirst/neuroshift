@@ -3,7 +3,7 @@ from nn.neuroshift import *
 
 def train(train_images, train_labels, model_path, epochs=5, batch_size=32, num_classes=10) -> Network:
     return (
-            ConvLayer(32, (3, 3))
+            Conv(32, (3, 3))
 
             # Stage 1 â€” 3 bottleneck blocks
             >> BottleneckResidual(32)
@@ -31,7 +31,7 @@ def train(train_images, train_labels, model_path, epochs=5, batch_size=32, num_c
 
             # Classification head
             >> GlobalAveragePooling()
-            >> FCLayer(10)
+            >> FullyConnected(10)
 
             >> Network()
             << Network.TrainingConfig(
