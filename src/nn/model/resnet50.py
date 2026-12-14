@@ -31,7 +31,7 @@ def train(train_images, train_labels, model_path, epochs=5, batch_size=32) -> Ne
 
             # Classification head
             >> GlobalAveragePooling()
-            >> FCLayer(10)
+            >> FullyConnected(10)
 
             >> Network()
             << Network.TrainingConfig(

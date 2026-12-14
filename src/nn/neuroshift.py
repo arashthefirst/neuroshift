@@ -136,7 +136,7 @@ class MaxPooling(NNLayer):
         self.layers.append(self.max)
 
 
-class FCLayer(NNLayer):
+class FullyConnected(NNLayer):
 
     def __init__(self, units: int, activation=None):
         super().__init__()

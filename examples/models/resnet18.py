@@ -29,7 +29,7 @@ def train_resnet18(train_images, train_labels) -> Network:
 
             # Classification
             >> GlobalAveragePooling()
-            >> FCLayer(10)
+            >> FullyConnected(10)
 
             >> Network()
             << Network.TrainingConfig(epochs=5, batch_size=32)

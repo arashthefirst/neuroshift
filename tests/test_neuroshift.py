@@ -7,7 +7,7 @@ from nn.neuroshift import (
     Conv,
     MaxPooling,
     Flatten,
-    FCLayer,
+    FullyConnected,
     DepthwiseSeparableConv,
     GlobalAveragePooling
 )
@@ -32,7 +32,7 @@ def network():
             Conv(8, (3, 3))
             >> MaxPooling()
             >> Flatten()
-            >> FCLayer(10)
+            >> FullyConnected(10)
             >> Network()
     )
 

@@ -35,7 +35,7 @@ def train_resnet50(train_images, train_labels) -> Network:
 
             # Classification head
             >> GlobalAveragePooling()
-            >> FCLayer(10)
+            >> FullyConnected(10)
 
             >> Network()
             << Network.TrainingConfig(

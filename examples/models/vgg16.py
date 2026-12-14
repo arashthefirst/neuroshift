@@ -34,11 +34,11 @@ def train_vgg16(train_images, train_labels) -> Network:
 
             # Classification
             >> Flatten()
-            >> FCLayer(256, activation="relu")
+            >> FullyConnected(256, activation="relu")
             >> Dropout(0.5)
-            >> FCLayer(128, activation="relu")
+            >> FullyConnected(128, activation="relu")
             >> Dropout(0.5)
-            >> FCLayer(10)
+            >> FullyConnected(10)
 
             >> Network()
             << Network.TrainingConfig(epochs=5, batch_size=32)

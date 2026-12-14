@@ -7,7 +7,7 @@ from nn.neuroshift import (
     Conv,
     DepthwiseSeparableConv,
     GlobalAveragePooling,
-    FCLayer
+    FullyConnected
 )
 from nn import Network
 
@@ -21,7 +21,7 @@ def train(train_images, train_labels) -> Network:
             >> DepthwiseSeparableConv(256, stride=2)
             >> DepthwiseSeparableConv(256)
             >> GlobalAveragePooling()
-            >> FCLayer(10)
+            >> FullyConnected(10)
             >> Network()
             << Network.TrainingConfig(epochs=5, batch_size=32)
             << (train_images, train_labels)

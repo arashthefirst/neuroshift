@@ -6,7 +6,7 @@ from nn.neuroshift import (
     Conv,
     MaxPooling,
     Flatten,
-    FCLayer
+    FullyConnected
 )
 
 
@@ -36,8 +36,8 @@ if __name__ == "__main__":
             >> Conv(64, (3, 3))
             >> MaxPooling()
             >> Flatten()
-            >> FCLayer(128, activation="relu")
-            >> FCLayer(10)
+            >> FullyConnected(128, activation="relu")
+            >> FullyConnected(10)
             >> Network()
             << Network.TrainingConfig(epochs=5, batch_size=32)
             << (train_images, train_labels)

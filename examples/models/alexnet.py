@@ -20,11 +20,11 @@ def train_alexnet(train_images, train_labels) -> Network:
             >> MaxPooling()
 
             >> Flatten()
-            >> FCLayer(256, activation="relu")
+            >> FullyConnected(256, activation="relu")
             >> Dropout(0.5)
-            >> FCLayer(256, activation="relu")
+            >> FullyConnected(256, activation="relu")
             >> Dropout(0.5)
-            >> FCLayer(10)
+            >> FullyConnected(10)
 
             >> Network()
             << Network.TrainingConfig(epochs=10, batch_size=32)

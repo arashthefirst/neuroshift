@@ -35,7 +35,7 @@ def train_resnet34(train_images, train_labels) -> Network:
             >> Residual(256)
 
             >> GlobalAveragePooling()
-            >> FCLayer(10)
+            >> FullyConnected(10)
 
             >> Network()
             << Network.TrainingConfig(epochs=5, batch_size=32)

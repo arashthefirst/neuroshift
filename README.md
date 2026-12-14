@@ -47,7 +47,7 @@ from nn.neuroshift import (
     Conv,
     MaxPooling,
     Flatten,
-    FCLayer,
+    FullyConnected,
     Network,
 )
 
@@ -57,8 +57,8 @@ network = (
         >> Conv(64, (3, 3))
         >> MaxPooling()
         >> Flatten()
-        >> FCLayer(128, activation="relu")
-        >> FCLayer(10)
+        >> FullyConnected(128, activation="relu")
+        >> FullyConnected(10)
         >> Network()
         << Network.TrainingConfig(epochs=5, batch_size=32)
         << (train_images, train_labels)
@@ -139,7 +139,7 @@ from nn.neuroshift import (
     Conv,
     Residual,
     GlobalAveragePooling,
-    FCLayer,
+    FullyConnected,
     Network,
 )
 
@@ -150,7 +150,7 @@ network = (
         >> Residual(64, stride=2)
         >> Residual(64)
         >> GlobalAveragePooling()
-        >> FCLayer(10)
+        >> FullyConnected(10)
         >> Network()
 )
 ```
