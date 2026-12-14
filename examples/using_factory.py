@@ -1,5 +1,3 @@
-from tensorflow.python.ops.gen_array_ops import upper_bound
-
 from nn.model.modelfactory import train, ALEX_NET, RESNET50
 from examples.models.fashion_mnist import load_fashion_mnist
 from pathlib import Path
