@@ -16,14 +16,16 @@ else:
     network = train(ALEX_NET, train_images, train_labels, model_path, epochs=10, batch_size=64)
 
 up_bnd = 10000
-prediction = network(test_images[0:up_bnd])
-result_zip = list(zip(np.argmax(prediction, axis=1), test_labels[0:up_bnd]))
-for res in result_zip:
-    print(f"test {res[0]}: {res[0] == res[1]}")
-print("wrong predictions count:")
-wrong_count = sum(1 for res in result_zip if res[0] != res[1])
-print(wrong_count)
-print("Correct predictions count:")
-correct_count = sum(1 for res in result_zip if res[0] == res[1])
-print(correct_count)
-print("accuracy based on test set:", correct_count / len(result_zip))
+prediction = network(test_images[:up_bnd])
+
+predicted_labels = np.argmax(prediction, axis=1)
+actual_labels = np.asarray(test_labels[:up_bnd]).reshape(-1)
+
+correct_count = np.sum(predicted_labels == actual_labels)
+wrong_count = np.sum(predicted_labels != actual_labels)
+
+accuracy = correct_count / len(actual_labels)
+
+print(f"Wrong predictions:   {wrong_count}")
+print(f"Correct predictions: {correct_count}")
+print(f"Accuracy: {accuracy:.2%}")
