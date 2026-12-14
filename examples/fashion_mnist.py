@@ -1,7 +1,7 @@
 import tensorflow as tf
 import numpy as np
 
-from neuroshift import (
+from nn.neuroshift import (
     Network,
     ConvLayer,
     MaxPoolingLayer,

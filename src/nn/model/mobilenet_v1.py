@@ -1,14 +1,14 @@
-from neuroshift import (
+from nn.neuroshift import (
     ConvLayer,
     DepthwiseSeparableConvLayer,
     GlobalAveragePoolingLayer,
     FCLayer
 )
-from neuroshift import Network
+from nn.neuroshift import Network
 
 
 def train(train_images, train_labels, model_path, epochs=5, batch_size=32) -> Network:
-   return (
+    return (
             ConvLayer(32, (3, 3))
             >> DepthwiseSeparableConvLayer(64)
             >> DepthwiseSeparableConvLayer(128, stride=2)

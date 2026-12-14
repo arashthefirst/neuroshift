@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from neuroshift import *
+from nn import *
 
 
 def train_vgg16(train_images, train_labels) -> Network:

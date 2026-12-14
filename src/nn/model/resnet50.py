@@ -1,4 +1,4 @@
-from neuroshift import *
+from nn.neuroshift import *
 
 
 def train(train_images, train_labels, model_path, epochs=5, batch_size=32) -> Network:

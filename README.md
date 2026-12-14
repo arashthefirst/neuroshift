@@ -22,7 +22,7 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/arashthefirst/neuroshift.git
-cd neuroshift
+cd nn
 pip install -e .
 ```
 
@@ -38,7 +38,7 @@ pip install -e .
 ### Build, train and save a CNN
 
 ```python
-from src.neuroshift import *
+from nn import *
 
 network = (
         ConvLayer(32, (3, 3))

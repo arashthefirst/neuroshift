@@ -3,13 +3,13 @@ from pathlib import Path
 import numpy as np
 
 from fashion_mnist import load_fashion_mnist
-from neuroshift import (
+from nn import (
     ConvLayer,
     DepthwiseSeparableConvLayer,
     GlobalAveragePoolingLayer,
     FCLayer
 )
-from neuroshift import Network
+from nn import Network
 
 
 def train(train_images, train_labels) -> Network:

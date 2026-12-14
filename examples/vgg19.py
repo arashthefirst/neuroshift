@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from fashion_mnist import load_fashion_mnist
-from neuroshift import *
+from nn import *
 
 MODEL_PATH = "vgg19.keras"
 

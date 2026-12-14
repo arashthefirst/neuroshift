@@ -1,4 +1,4 @@
-from model.modelfactory import train, ALEX_NET
+from nn.model.modelfactory import train, ALEX_NET
 from fashion_mnist import load_fashion_mnist
 
 (train_images, train_labels), (

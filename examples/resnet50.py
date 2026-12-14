@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from neuroshift import *
+from nn import *
 
 MODEL_PATH = "resnet50.keras"
 

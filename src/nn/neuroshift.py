@@ -2,8 +2,8 @@ import tensorflow as tf
 import numpy as np
 from PIL import Image
 
-from bottleresblock import BottleneckResidualBlock
-from resblock import ResidualBlock
+from nn.bottleresblock import BottleneckResidualBlock
+from nn.resblock import ResidualBlock
 
 __version__ = "0.1.0"
 
