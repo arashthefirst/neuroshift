@@ -1,118 +1,161 @@
 # NeuroShift
 
-**Build, train, save, load and execute neural networks using intuitive Python operators.**
+**Build, train, save, load, and run neural networks with intuitive Python operators.**
 
-NeuroShift is a lightweight, extensible neural network API built on top of TensorFlow and Keras. It introduces an operator-based Domain-Specific Language (DSL) that simplifies the entire neural network development lifecycle.
+NeuroShift is a lightweight, extensible neural-network API built on TensorFlow and Keras. It provides an operator-based DSL for composing layers, configuring training, saving models, loading checkpoints, and running inference.
 
-## Why NeuroShift?
+## Features
 
-NeuroShift allows developers to focus on neural network architecture rather than repetitive model construction, compilation and training code.
-
-- Intuitive operator-based syntax
-- Reusable neural network building blocks
-- Integrated batch normalization and activation functions
-- Configurable training parameters
-- Native Keras model serialization
+- Operator-based layer composition
+- Standard CNN and fully connected layers
+- MobileNet-style depthwise separable convolutions
+- Residual and bottleneck residual blocks
+- Configurable optimizers, losses, epochs, and batch sizes
+- Keras `.keras` model serialization
 - CPU and GPU execution through TensorFlow
-- Easily extensible architecture
+- Example AlexNet, VGG, MobileNet, and ResNet architectures
 
-## Installation
+## Requirements
 
-Clone the repository:
-
-```bash
-git clone https://github.com/arashthefirst/neuroshift.git
-cd nn
-pip install -e .
-```
-
-### Dependencies
-
-- Python 3.10+
+- Python 3.10 or later
 - TensorFlow
 - NumPy
 - Pillow
 
+## Installation
+
+Clone and install NeuroShift in editable mode:
+
+```bash
+git clone https://github.com/arashthefirst/neuroshift.git
+cd neuroshift
+pip install -e .
+```
+
+For development tools and test dependencies:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
 ## Quick Start
 
-### Build, train and save a CNN
+### Build, train, and save a CNN
 
 ```python
-from nn import *
+from nn.neuroshift import (
+    ConvLayer,
+    MaxPoolingLayer,
+    FlattenLayer,
+    FCLayer,
+    Network,
+)
 
 network = (
-        ConvLayer(32, (3, 3))
-        >> MaxPoolingLayer()
-        >> ConvLayer(64, (3, 3))
-        >> MaxPoolingLayer()
-        >> FlattenLayer()
-        >> FCLayer(128, activation="relu")
-        >> FCLayer(10)
-        >> Network()
-        << Network.TrainingConfig(epochs=5, batch_size=32)
-        << (train_images, train_labels)
-        >> "cnn.keras"
+    ConvLayer(32, (3, 3))
+    >> MaxPoolingLayer()
+    >> ConvLayer(64, (3, 3))
+    >> MaxPoolingLayer()
+    >> FlattenLayer()
+    >> FCLayer(128, activation="relu")
+    >> FCLayer(10)
+    >> Network()
+    << Network.TrainingConfig(epochs=5, batch_size=32)
+    << (train_images, train_labels)
+    >> "cnn.keras"
 )
 ```
 
-The training images and labels should be prepared before executing this example.
+Prepare `train_images` and `train_labels` as NumPy arrays or TensorFlow tensors before training.
 
-### Load a trained model
+### Load a model
 
 ```python
 network = Network() << "cnn.keras"
 ```
 
-### Make predictions
+### Run inference
 
 ```python
 predictions = network(test_images)
 ```
 
-### Save a model
+`Network.__call__` delegates to the underlying Keras model's `predict` method.
 
-```python
-network >> "cnn.keras"
-```
-
-### Evaluate a model
-
-```python
-network.model.evaluate(test_images, test_labels)
-```
-
-### Display model architecture
+### Inspect or evaluate a model
 
 ```python
 network.model.summary()
+network.model.evaluate(test_images, test_labels)
 ```
 
 ## Operator Reference
 
-| Operator | Input | Operation |
+| Operator | Right-hand value | Action |
 |---|---|---|
-| `>>` | Layer | Connect neural network layers |
-| `>>` | Network | Construct a Keras Sequential model |
-| `>>` | Filename | Save a complete model |
-| `<<` | TrainingConfig | Configure training |
-| `<<` | Tuple | Train the network |
-| `<<` | Filename | Load a saved model |
-| `()` | Input data | Perform inference |
+| `>>` | `NNLayer` | Append a layer to the chain |
+| `>>` | `Network` | Build the Keras Sequential model |
+| `>>` | `str` | Save the model as a `.keras` file |
+| `<<` | `TrainingConfig` | Set epochs, batch size, optimizer, or loss |
+| `<<` | `(images, labels)` | Compile and train the network |
+| `<<` | `str` | Load a saved model |
+| `()` | Input data | Run Keras inference |
 
 ## Supported Layers
 
 | Layer | Description |
 |---|---|
-| ConvLayer | Convolution, BatchNormalization and ReLU |
-| DepthwiseSeparableConvLayer | Depthwise and pointwise convolution |
-| MaxPoolingLayer | Spatial downsampling |
-| GlobalAveragePoolingLayer | Global spatial averaging |
-| FlattenLayer | Flatten multidimensional tensors |
-| FCLayer | Fully connected layer |
+| `ConvLayer` | Convolution, batch normalization, and ReLU |
+| `DepthwiseSeparableConvLayer` | MobileNet-style depthwise convolution and pointwise projection |
+| `MaxPoolingLayer` | Maximum spatial pooling |
+| `GlobalAveragePoolingLayer` | Spatial dimensions reduced to channel averages |
+| `FlattenLayer` | Flatten tensors before fully connected layers |
+| `FCLayer` | Dense/Fully connected layer |
+| `DropoutLayer` | Dropout regularization |
+| `ResidualLayer` | Residual block with an optional projection shortcut |
+| `BottleneckResidualLayer` | Expandable bottleneck residual block |
 
-## MobileNet Example
+## Training Configuration
 
-NeuroShift supports MobileNet-style architectures through depthwise separable convolution.
+```python
+import tensorflow as tf
+
+config = Network.TrainingConfig(
+    epochs=10,
+    batch_size=64,
+    optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
+    loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+)
+
+network << config << (train_images, train_labels)
+```
+
+Each default configuration creates an independent Adam optimizer and sparse categorical cross-entropy loss.
+
+## Residual Networks
+
+```python
+from nn.neuroshift import (
+    ConvLayer,
+    ResidualLayer,
+    GlobalAveragePoolingLayer,
+    FCLayer,
+    Network,
+)
+
+network = (
+    ConvLayer(32, (3, 3))
+    >> ResidualLayer(32)
+    >> ResidualLayer(32)
+    >> ResidualLayer(64, stride=2)
+    >> ResidualLayer(64)
+    >> GlobalAveragePoolingLayer()
+    >> FCLayer(10)
+    >> Network()
+)
+```
+
+## MobileNet-Style Architecture
 
 ```python
 network = (
@@ -125,92 +168,89 @@ network = (
     >> GlobalAveragePoolingLayer()
     >> FCLayer(10)
     >> Network()
-    << Network.TrainingConfig(epochs=5)
-    << (train_images, train_labels)
-    >> "mobilenet.keras"
 )
 ```
 
-## Training Configuration
+## Model Factory
 
-Training parameters can be customized without modifying the network architecture.
+The model factory provides named example architectures:
+
+```python
+from nn.model.modelfactory import (
+    train,
+    ALEX_NET,
+    RESNET18,
+    RESNET34,
+    RESNET50,
+)
+
+network = train(
+    ALEX_NET,
+    train_images,
+    train_labels,
+    "alexnet.keras",
+    epochs=10,
+    batch_size=64,
+)
+```
+
+Available names include `ALEX_NET`, `MOBILE_NET_V1`, `RESNET18`, `RESNET34`, `RESNET50`, `VGG16`, and `VGG19`.
+
+## Fashion-MNIST Example
+
+```bash
+python examples/models/fashion_mnist.py
+```
+
+The example loads Fashion-MNIST through `tf.keras.datasets`, builds a CNN, trains it for five epochs, saves it, reloads it, and reports test accuracy.
+
+## Extending NeuroShift
+
+Create custom layers by extending `NNLayer` and supplying Keras layers:
 
 ```python
 import tensorflow as tf
 
-config = Network.TrainingConfig(
-    epochs=10,
-    batch_size=64,
-    optimizer=tf.keras.optimizers.Adam(
-        learning_rate=0.001
-    ),
-    loss=tf.keras.losses.SparseCategoricalCrossentropy(
-        from_logits=True
-    )
-)
+from nn.neuroshift import NNLayer
 
-network << config << (train_images, train_labels)
-```
 
-## Extending NeuroShift
-
-Custom layers can be introduced by extending the `NNLayer` base class and registering TensorFlow layers.
-
-```python
 class DropoutLayer(NNLayer):
-
     def __init__(self, rate=0.5):
         super().__init__()
-
-        self.layers.append(
-            tf.keras.layers.Dropout(rate)
-        )
+        self.layers.append(tf.keras.layers.Dropout(rate))
 ```
 
-The new layer can immediately participate in the operator-based architecture without modifying the core framework.
-
-## Benchmark: Fashion-MNIST
-
-Initial training results on the Fashion-MNIST dataset:
-
-| Epoch | Standard CNN Accuracy | Mini MobileNet Accuracy |
-|---|---:|---:|
-| 1 | 85.90% | 84.87% |
-| 2 | 90.28% | 90.12% |
-| 3 | 91.80% | 91.72% |
-
-These are preliminary CPU training results, not test-set accuracy.
+The custom layer can then participate in the same `>>` operator chain.
 
 ## Architecture
-
-NeuroShift provides a high-level abstraction over TensorFlow/Keras.
 
 ```text
 NeuroShift API
       |
-Layer Composition
+Operator-Based Layer Chain
       |
 Keras Sequential Model
       |
 TensorFlow Execution Engine
 ```
 
-TensorFlow manages:
+TensorFlow manages forward propagation, backpropagation, automatic differentiation, optimization, hardware acceleration, and model serialization.
 
-- Forward propagation
-- Backpropagation
-- Automatic differentiation
-- Gradient optimization
-- Hardware acceleration
-- Model serialization
+## Testing
 
-NeuroShift focuses on simplicity, layer composition and developer productivity.
+Run the test suite from the repository root:
 
-## Current Limitations
+```bash
+pytest
+```
 
-- Currently focused on sequential neural network architectures.
-- Arbitrary computational graphs and skip connections are not yet supported.
-- Recompiling a loaded model may reset its optimizer state.
+The tests cover layer chaining, model construction, training configuration, training, inference, saving/loading, depthwise separable layers, pooling, and invalid operations.
+
+## Limitations
+
+- NeuroShift currently builds `tf.keras.Sequential` models.
+- Arbitrary graphs, skip connections outside residual blocks, and parallel branches are not yet supported.
+- Loading a model recompiles only through saved model configuration; retraining uses the configured optimizer and loss.
 - The API is experimental and may change.
 
 ## Roadmap
@@ -220,35 +260,30 @@ NeuroShift focuses on simplicity, layer composition and developer productivity.
 - [x] Configurable training
 - [x] Model saving and loading
 - [x] Model inference
-- [x] Standard CNN architecture
-- [x] MobileNet-style architecture
-- [X] Residual connections
-- [X] ResNet architecture
-- [ ] Inception architecture
+- [x] MobileNet-style layers
+- [x] Residual blocks
+- [x] ResNet-style examples
+- [x] Bottleneck residual blocks
+- [x] Dropout and pooling layers
 - [ ] Parallel branches
+- [ ] Inception-style architectures
 - [ ] Autoencoders
 - [ ] Recurrent neural networks
 - [ ] Attention mechanisms
-- [ ] Transformer architecture
+- [ ] Transformer architectures
 - [ ] Comprehensive automated testing
 - [ ] PyPI distribution
 
-## Philosophy
-
-NeuroShift is not intended to replace TensorFlow or Keras. Instead, it provides an expressive interface that reduces boilerplate and makes neural network experimentation more intuitive.
-
-**Less boilerplate. More architecture.**
-
 ## Contributing
 
-Contributions, suggestions, bug reports and architectural improvements are welcome.
+Contributions, suggestions, bug reports, tests, and architecture improvements are welcome. Please open an issue or submit a pull request.
 
 ## Project Status
 
-Version 0.1.0 — Experimental
+Version `0.1.0` — Experimental.
 
 Actively under development.
 
 ## License
 
-To be determined.
+License information has not yet been selected.
