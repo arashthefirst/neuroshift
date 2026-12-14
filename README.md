@@ -1,46 +1,41 @@
 # NeuroShift
 
-**Build, train, save, load, and run neural networks with intuitive Python operators.**
+**A declarative neural-network API for TensorFlow and Keras.**
 
-NeuroShift is a lightweight, extensible neural-network API built on TensorFlow and Keras. It provides an operator-based DSL for composing layers, configuring training, saving models, loading checkpoints, and running inference.
+NeuroShift lets you compose Keras layers with Python operators, configure and train a model, save and reload it, and run inference.
 
 ## Features
 
-- Operator-based layer composition
-- Standard CNN and fully connected layers
-- MobileNet-style depthwise separable convolutions
-- Residual and bottleneck residual blocks
-- Configurable optimizers, losses, epochs, and batch sizes
-- Keras `.keras` model serialization
-- CPU and GPU execution through TensorFlow
-- Example AlexNet, VGG, MobileNet, and ResNet architectures
+- Chain layers with `>>`
+- Configure, train, save, and load models with `<<` and `>>`
+- Run prediction with `Network(...)`
+- TensorFlow/Keras convolution, pooling, dense, dropout, residual, and depthwise-separable layers
+- `.keras` model serialization
+- Named AlexNet, VGG, MobileNet, and ResNet-style examples
+- Fashion-MNIST and factory examples
 
 ## Requirements
 
 - Python 3.10 or later
 - TensorFlow
 - NumPy
-- Pillow
+- Pillow (used by `Conv.load_image`)
 
 ## Installation
-
-Clone and install NeuroShift in editable mode:
 
 ```bash
 git clone https://github.com/arashthefirst/neuroshift.git
 cd neuroshift
-pip install -e .
+python -m pip install -e .
 ```
 
-For development tools and test dependencies:
+For test and development tools:
 
 ```bash
-pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt
 ```
 
 ## Quick Start
-
-### Build, train, and save a CNN
 
 ```python
 from nn.neuroshift import (
@@ -52,68 +47,85 @@ from nn.neuroshift import (
 )
 
 network = (
-        Conv(32, (3, 3))
-        >> MaxPooling()
-        >> Conv(64, (3, 3))
-        >> MaxPooling()
-        >> Flatten()
-        >> FullyConnected(128, activation="relu")
-        >> FullyConnected(10)
-        >> Network()
-        << Network.TrainingConfig(epochs=5, batch_size=32)
-        << (train_images, train_labels)
-        >> "cnn.keras"
+    Conv(32, (3, 3))
+    >> MaxPooling()
+    >> Conv(64, (3, 3))
+    >> MaxPooling()
+    >> Flatten()
+    >> FullyConnected(128, activation="relu")
+    >> FullyConnected(10)
+    >> Network()
 )
+
+network << Network.TrainingConfig(epochs=5, batch_size=32)
+network << (train_images, train_labels)
+network >> "cnn.keras"
 ```
 
-Prepare `train_images` and `train_labels` as NumPy arrays or TensorFlow tensors before training.
+`train_images` and `train_labels` should be NumPy arrays or TensorFlow tensors. Labels must be suitable for `SparseCategoricalCrossentropy` (integer class IDs by default).
 
-### Load a model
+## Load and Use a Model
 
 ```python
 network = Network() << "cnn.keras"
-```
+predictions = network(test_images, verbose=0)
 
-### Run inference
-
-```python
-predictions = network(test_images)
-```
-
-`Network.__call__` delegates to the underlying Keras model's `predict` method.
-
-### Inspect or evaluate a model
-
-```python
 network.model.summary()
 network.model.evaluate(test_images, test_labels)
 ```
 
-## Operator Reference
+Calling `Network` delegates to `tf.keras.Model.predict`.
+
+## Operators
 
 | Operator | Right-hand value | Action |
 |---|---|---|
 | `>>` | `NNLayer` | Append a layer to the chain |
-| `>>` | `Network` | Build the Keras Sequential model |
+| `>>` | `Network` | Build a `tf.keras.Sequential` model |
 | `>>` | `str` | Save the model as a `.keras` file |
-| `<<` | `TrainingConfig` | Set epochs, batch size, optimizer, or loss |
-| `<<` | `(images, labels)` | Compile and train the network |
-| `<<` | `str` | Load a saved model |
-| `()` | Input data | Run Keras inference |
+| `<<` | `TrainingConfig` | Set training settings |
+| `<<` | `(images, labels)` | Compile and train the model |
+| `<<` | `str` | Load a saved Keras model |
+| `()` | Input data | Run prediction |
 
-## Supported Layers
+The data tuple and training configuration must be applied to a `Network` instance. Building or loading a model is required before training.
 
-| Layer | Description |
+## Public Layer Classes
+
+| Class | Description |
 |---|---|
-| `ConvLayer` | Convolution, batch normalization, and ReLU |
-| `DepthwiseSeparableConvLayer` | MobileNet-style depthwise convolution and pointwise projection |
-| `MaxPoolingLayer` | Maximum spatial pooling |
-| `GlobalAveragePoolingLayer` | Spatial dimensions reduced to channel averages |
-| `FlattenLayer` | Flatten tensors before fully connected layers |
-| `FCLayer` | Dense/Fully connected layer |
-| `DropoutLayer` | Dropout regularization |
-| `ResidualLayer` | Residual block with an optional projection shortcut |
-| `BottleneckResidualLayer` | Expandable bottleneck residual block |
+| `Conv` | Conv2D, batch normalization, and ReLU |
+| `DepthwiseSeparableConv` | Depthwise convolution, pointwise projection, batch normalization, and ReLU6 |
+| `MaxPooling` | Maximum spatial pooling |
+| `GlobalAveragePooling` | Reduces spatial dimensions to channel averages |
+| `Flatten` | Flattens feature tensors |
+| `FullyConnected` | Keras dense/Fully connected layer |
+| `Dropout` | Dropout regularization |
+| `Residual` | Two-convolution residual block with a projection shortcut when needed |
+| `BottleneckResidual` | 1x1 reduce, 3x3 convolution, 1x1 expand residual block |
+| `NNLayer` | Base class for custom layers |
+
+For example:
+
+```python
+from nn.neuroshift import (
+    Conv,
+    Residual,
+    GlobalAveragePooling,
+    FullyConnected,
+    Network,
+)
+
+network = (
+    Conv(32, (3, 3))
+    >> Residual(32)
+    >> Residual(64, stride=2)
+    >> Residual(64)
+    >> GlobalAveragePooling()
+    >> FullyConnected(10)
+    >> Network()
+)
+```
 
 ## Training Configuration
 
@@ -130,59 +142,54 @@ config = Network.TrainingConfig(
 network << config << (train_images, train_labels)
 ```
 
-Each default configuration creates an independent Adam optimizer and sparse categorical cross-entropy loss.
+The default configuration creates a new Adam optimizer and `SparseCategoricalCrossentropy(from_logits=True)` for every instance.
 
-## Residual Networks
+Training calls `model.compile(...)` and `model.fit(...)`, with `accuracy` as the metric.
 
-```python
-from nn.neuroshift import (
-    Conv,
-    Residual,
-    GlobalAveragePooling,
-    FullyConnected,
-    Network,
-)
+## Custom Layers
 
-network = (
-        Conv(32, (3, 3))
-        >> Residual(32)
-        >> Residual(32)
-        >> Residual(64, stride=2)
-        >> Residual(64)
-        >> GlobalAveragePooling()
-        >> FullyConnected(10)
-        >> Network()
-)
-```
-
-## MobileNet-Style Architecture
+Subclass `NNLayer` and append Keras layers to `layers`:
 
 ```python
-network = (
-    ConvLayer(32, (3, 3))
-    >> DepthwiseSeparableConvLayer(64)
-    >> DepthwiseSeparableConvLayer(128, stride=2)
-    >> DepthwiseSeparableConvLayer(128)
-    >> DepthwiseSeparableConvLayer(256, stride=2)
-    >> DepthwiseSeparableConvLayer(256)
-    >> GlobalAveragePoolingLayer()
-    >> FCLayer(10)
-    >> Network()
-)
+import tensorflow as tf
+
+from nn.neuroshift import NNLayer
+
+
+class ChannelShuffle(NNLayer):
+    def __init__(self):
+        super().__init__()
+        self.layers.append(tf.keras.layers.Activation("relu"))
 ```
+
+The custom layer can be used in an existing `>>` chain:
+
+```python
+network = Conv(16, (3, 3)) >> ChannelShuffle() >> Network()
+```
+
+## Image Input
+
+`Conv.load_image` provides a small RGB image-loading helper:
+
+```python
+image = Conv.load_image("photo.jpg")
+predictions = network(image)
+```
+
+The helper converts an image to RGB, adds a batch dimension, and normalizes pixel values to `[0, 1]`.
 
 ## Model Factory
-
-The model factory provides named example architectures:
 
 ```python
 from nn.model.modelfactory import (
     train,
+    get_available_models,
     ALEX_NET,
     RESNET18,
-    RESNET34,
-    RESNET50,
 )
+
+print(get_available_models())
 
 network = train(
     ALEX_NET,
@@ -194,96 +201,86 @@ network = train(
 )
 ```
 
-Available names include `ALEX_NET`, `MOBILE_NET_V1`, `RESNET18`, `RESNET34`, `RESNET50`, `VGG16`, and `VGG19`.
+Available model names:
 
-## Fashion-MNIST Example
+- `ALEX_NET`
+- `MOBILE_NET_V1`
+- `RESNET18`
+- `RESNET34`
+- `RESNET50`
+- `VGG16`
+- `VGG19`
+
+The factory is implemented in `src/nn/model/modelfactory.py`. Its individual model modules define named `train(...)` functions and can also be used directly where compatible.
+
+## Examples
+
+Run the Fashion-MNIST CNN example:
 
 ```bash
 python examples/models/fashion_mnist.py
 ```
 
-The example loads Fashion-MNIST through `tf.keras.datasets`, builds a CNN, trains it for five epochs, saves it, reloads it, and reports test accuracy.
+That example:
 
-## Extending NeuroShift
+1. Downloads/loads Fashion-MNIST through `tf.keras.datasets`.
+2. Normalizes images to `[0, 1]` and adds a channel dimension.
+3. Builds, trains, and saves `fashion_cnn.keras`.
+4. Reloads the model and reports test accuracy.
 
-Create custom layers by extending `NNLayer` and supplying Keras layers:
+Run the factory example:
 
-```python
-import tensorflow as tf
-
-from nn.neuroshift import NNLayer
-
-
-class DropoutLayer(NNLayer):
-    def __init__(self, rate=0.5):
-        super().__init__()
-        self.layers.append(tf.keras.layers.Dropout(rate))
+```bash
+python examples/using_factory.py
 ```
 
-The custom layer can then participate in the same `>>` operator chain.
+The factory example trains or loads an AlexNet-style model and reports accuracy over up to 10,000 test samples.
 
 ## Architecture
 
 ```text
-NeuroShift API
-      |
-Operator-Based Layer Chain
-      |
-Keras Sequential Model
-      |
-TensorFlow Execution Engine
+NNLayer chain
+    |
+    v
+Network.add_to_sequential()
+    |
+    v
+tf.keras.Sequential
+    |
+    v
+TensorFlow execution
 ```
 
-TensorFlow manages forward propagation, backpropagation, automatic differentiation, optimization, hardware acceleration, and model serialization.
-
 ## Testing
-
-Run the test suite from the repository root:
 
 ```bash
 pytest
 ```
 
-The tests cover layer chaining, model construction, training configuration, training, inference, saving/loading, depthwise separable layers, pooling, and invalid operations.
+The test suite covers layer chaining, model construction, training configuration and execution, prediction, save/load round trips, depthwise-separable and pooling layers, and invalid operations.
+
+Development tools are listed in `requirements-dev.txt`:
+
+- pytest and pytest-cov
+- Ruff
+- Matplotlib
+- build and twine
 
 ## Limitations
 
-- NeuroShift currently builds `tf.keras.Sequential` models.
-- Arbitrary graphs, skip connections outside residual blocks, and parallel branches are not yet supported.
-- Loading a model recompiles only through saved model configuration; retraining uses the configured optimizer and loss.
-- The API is experimental and may change.
-
-## Roadmap
-
-- [x] Operator-based layer composition
-- [x] Automatic model compilation
-- [x] Configurable training
-- [x] Model saving and loading
-- [x] Model inference
-- [x] MobileNet-style layers
-- [x] Residual blocks
-- [x] ResNet-style examples
-- [x] Bottleneck residual blocks
-- [x] Dropout and pooling layers
-- [ ] Parallel branches
-- [ ] Inception-style architectures
-- [ ] Autoencoders
-- [ ] Recurrent neural networks
-- [ ] Attention mechanisms
-- [ ] Transformer architectures
-- [ ] Comprehensive automated testing
-- [ ] PyPI distribution
-
-## Contributing
-
-Contributions, suggestions, bug reports, tests, and architecture improvements are welcome. Please open an issue or submit a pull request.
+- NeuroShift builds sequential `tf.keras.Sequential` models.
+- Skip connections are supported by the provided residual blocks, but arbitrary graph or parallel-branch APIs are not implemented.
+- Recurrent, attention, and transformer layers are not currently exposed.
+- `Network` uses sparse categorical cross-entropy and integer labels by default.
+- Model loading is performed with `tf.keras.models.load_model`.
+- The model example modules contain legacy-style names in some places; use the `nn.neuroshift` public classes shown above for current operator-based composition.
 
 ## Project Status
 
-Version `0.1.0` — Experimental.
+- Package version: `0.1.0`
+- Experimental API
+- License not yet selected
 
-Actively under development.
+## Contributing
 
-## License
-
-License information has not yet been selected.
+Contributions, bug reports, tests, and example improvements are welcome. Open an issue or submit a pull request.
