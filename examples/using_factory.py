@@ -16,7 +16,6 @@ if Path(model_path).exists():
     network = Network() << model_path
 else:
     network = train(ALEX_NET, train_images, train_labels, model_path, epochs=10, batch_size=64)
-    print("Failed to save model.")
 
 up_bnd = 10000
 prediction = network(test_images[0:up_bnd])
