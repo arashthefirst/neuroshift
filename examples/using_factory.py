@@ -1,8 +1,19 @@
-from nn.model.modelfactory import train, ALEX_NET
+from nn.model.modelfactory import train, ALEX_NET, RESNET50
 from examples.models.fashion_mnist import load_fashion_mnist
+from pathlib import Path
+
+from nn.neuroshift import Network
 
 (train_images, train_labels), (
     test_images, test_labels
 ) = load_fashion_mnist()
 
-train(ALEX_NET, train_images, train_labels, r"C:\Users\arash\Downloads\alex.keras", epochs=10, batch_size=64)
+model_path = r"C:\Users\arash\Downloads\alex.keras"
+if Path(model_path).exists():
+    network = Network() << model_path
+else:
+    network = train(ALEX_NET, train_images, train_labels, model_path, epochs=10, batch_size=64)
+    print("Failed to save model.")
+
+prediction = network(test_images[0], test_labels[0])
+print(prediction)

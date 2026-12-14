@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from nn import *
+from nn.neuroshift import *
 from fashion_mnist import load_fashion_mnist
 
 MODEL_PATH = "alexnet.keras"

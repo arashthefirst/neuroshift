@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 
 from fashion_mnist import load_fashion_mnist
-from nn import (
+from nn.neuroshift import (
     ConvLayer,
     DepthwiseSeparableConvLayer,
     GlobalAveragePoolingLayer,
