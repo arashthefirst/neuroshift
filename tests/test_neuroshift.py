@@ -2,7 +2,7 @@ import numpy as np
 import tensorflow as tf
 import pytest
 
-from nn import (
+from nn.neuroshift import (
     Network,
     ConvLayer,
     MaxPoolingLayer,
