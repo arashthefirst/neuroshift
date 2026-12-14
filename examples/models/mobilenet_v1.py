@@ -7,9 +7,8 @@ from nn.neuroshift import (
     Conv,
     DepthwiseSeparableConv,
     GlobalAveragePooling,
-    FullyConnected
+    FullyConnected, Network
 )
-from nn import Network
 
 
 def train(train_images, train_labels) -> Network:

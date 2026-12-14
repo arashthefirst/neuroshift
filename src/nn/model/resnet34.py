@@ -1,9 +1,9 @@
 from nn.neuroshift import *
 
 
-def train(train_images, train_labels, model_path, epochs=5, batch_size=32) -> Network:
+def train(train_images, train_labels, model_path, epochs=5, batch_size=32, num_classes=10) -> Network:
     return (
-            Conv(32, (3, 3))
+            ConvLayer(32, (3, 3))
 
             # Stage 1 - 3 blocks
             >> Residual(32)
@@ -30,7 +30,7 @@ def train(train_images, train_labels, model_path, epochs=5, batch_size=32) -> Ne
             >> Residual(256)
 
             >> GlobalAveragePooling()
-            >> FullyConnected(10)
+            >> FCLayer(num_classes)
 
             >> Network()
             << Network.TrainingConfig(epochs=epochs, batch_size=batch_size)
