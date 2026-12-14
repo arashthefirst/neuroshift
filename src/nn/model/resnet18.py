@@ -4,26 +4,26 @@ from nn.neuroshift import *
 def train(train_images, train_labels, model_path, epochs=5, batch_size=32) -> Network:
     return (
         # Initial convolution
-            ConvLayer(32, (3, 3))
+            Conv(32, (3, 3))
 
             # Stage 1
-            >> ResidualLayer(32)
-            >> ResidualLayer(32)
+            >> Residual(32)
+            >> Residual(32)
 
             # Stage 2
-            >> ResidualLayer(64, stride=2)
-            >> ResidualLayer(64)
+            >> Residual(64, stride=2)
+            >> Residual(64)
 
             # Stage 3
-            >> ResidualLayer(128, stride=2)
-            >> ResidualLayer(128)
+            >> Residual(128, stride=2)
+            >> Residual(128)
 
             # Stage 4
-            >> ResidualLayer(256, stride=2)
-            >> ResidualLayer(256)
+            >> Residual(256, stride=2)
+            >> Residual(256)
 
             # Classification
-            >> GlobalAveragePoolingLayer()
+            >> GlobalAveragePooling()
             >> FCLayer(10)
 
             >> Network()

@@ -8,41 +8,41 @@ MODEL_PATH = "vgg19.keras"
 def train(train_images, train_labels, model_path, epochs=5, batch_size=32) -> Network:
     return (
         # Block 1
-            ConvLayer(16, (3, 3))
-            >> ConvLayer(16, (3, 3))
-            >> MaxPoolingLayer()
+            Conv(16, (3, 3))
+            >> Conv(16, (3, 3))
+            >> MaxPooling()
 
             # Block 2
-            >> ConvLayer(32, (3, 3))
-            >> ConvLayer(32, (3, 3))
-            >> MaxPoolingLayer()
+            >> Conv(32, (3, 3))
+            >> Conv(32, (3, 3))
+            >> MaxPooling()
 
             # Block 3
-            >> ConvLayer(64, (3, 3))
-            >> ConvLayer(64, (3, 3))
-            >> ConvLayer(64, (3, 3))
-            >> ConvLayer(64, (3, 3))
-            >> MaxPoolingLayer()
+            >> Conv(64, (3, 3))
+            >> Conv(64, (3, 3))
+            >> Conv(64, (3, 3))
+            >> Conv(64, (3, 3))
+            >> MaxPooling()
 
             # Block 4
-            >> ConvLayer(128, (3, 3))
-            >> ConvLayer(128, (3, 3))
-            >> ConvLayer(128, (3, 3))
-            >> ConvLayer(128, (3, 3))
-            >> MaxPoolingLayer(padding="same")
+            >> Conv(128, (3, 3))
+            >> Conv(128, (3, 3))
+            >> Conv(128, (3, 3))
+            >> Conv(128, (3, 3))
+            >> MaxPooling(padding="same")
 
             # Block 5
-            >> ConvLayer(128, (3, 3))
-            >> ConvLayer(128, (3, 3))
-            >> ConvLayer(128, (3, 3))
-            >> ConvLayer(128, (3, 3))
+            >> Conv(128, (3, 3))
+            >> Conv(128, (3, 3))
+            >> Conv(128, (3, 3))
+            >> Conv(128, (3, 3))
 
             # Classification
-            >> FlattenLayer()
+            >> Flatten()
             >> FCLayer(256, activation="relu")
-            >> DropoutLayer(0.5)
+            >> Dropout(0.5)
             >> FCLayer(128, activation="relu")
-            >> DropoutLayer(0.5)
+            >> Dropout(0.5)
             >> FCLayer(10)
 
             >> Network()

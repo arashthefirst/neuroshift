@@ -8,28 +8,28 @@ MODEL_PATH = "alexnet.keras"
 
 def train_alexnet(train_images, train_labels) -> Network:
     return (
-        ConvLayer(32, (5, 5))
-        >> MaxPoolingLayer()
+            Conv(32, (5, 5))
+            >> MaxPooling()
 
-        >> ConvLayer(64, (5, 5))
-        >> MaxPoolingLayer()
+            >> Conv(64, (5, 5))
+            >> MaxPooling()
 
-        >> ConvLayer(128, (3, 3))
-        >> ConvLayer(128, (3, 3))
-        >> ConvLayer(64, (3, 3))
-        >> MaxPoolingLayer()
+            >> Conv(128, (3, 3))
+            >> Conv(128, (3, 3))
+            >> Conv(64, (3, 3))
+            >> MaxPooling()
 
-        >> FlattenLayer()
-        >> FCLayer(256, activation="relu")
-        >> DropoutLayer(0.5)
-        >> FCLayer(256, activation="relu")
-        >> DropoutLayer(0.5)
-        >> FCLayer(10)
+            >> Flatten()
+            >> FCLayer(256, activation="relu")
+            >> Dropout(0.5)
+            >> FCLayer(256, activation="relu")
+            >> Dropout(0.5)
+            >> FCLayer(10)
 
-        >> Network()
-        << Network.TrainingConfig(epochs=10, batch_size=32)
-        << (train_images, train_labels)
-        >> MODEL_PATH
+            >> Network()
+            << Network.TrainingConfig(epochs=10, batch_size=32)
+            << (train_images, train_labels)
+            >> MODEL_PATH
     )
 
 

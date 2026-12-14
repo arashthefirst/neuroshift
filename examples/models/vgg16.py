@@ -6,38 +6,38 @@ from nn.neuroshift import *
 def train_vgg16(train_images, train_labels) -> Network:
     network = (
         # Block 1
-            ConvLayer(16, (3, 3))
-            >> ConvLayer(16, (3, 3))
-            >> MaxPoolingLayer()
+            Conv(16, (3, 3))
+            >> Conv(16, (3, 3))
+            >> MaxPooling()
 
             # Block 2
-            >> ConvLayer(32, (3, 3))
-            >> ConvLayer(32, (3, 3))
-            >> MaxPoolingLayer()
+            >> Conv(32, (3, 3))
+            >> Conv(32, (3, 3))
+            >> MaxPooling()
 
             # Block 3
-            >> ConvLayer(64, (3, 3))
-            >> ConvLayer(64, (3, 3))
-            >> ConvLayer(64, (3, 3))
-            >> MaxPoolingLayer()
+            >> Conv(64, (3, 3))
+            >> Conv(64, (3, 3))
+            >> Conv(64, (3, 3))
+            >> MaxPooling()
 
             # Block 4
-            >> ConvLayer(128, (3, 3))
-            >> ConvLayer(128, (3, 3))
-            >> ConvLayer(128, (3, 3))
-            >> MaxPoolingLayer()
+            >> Conv(128, (3, 3))
+            >> Conv(128, (3, 3))
+            >> Conv(128, (3, 3))
+            >> MaxPooling()
 
             # Block 5
-            >> ConvLayer(128, (3, 3))
-            >> ConvLayer(128, (3, 3))
-            >> ConvLayer(128, (3, 3))
+            >> Conv(128, (3, 3))
+            >> Conv(128, (3, 3))
+            >> Conv(128, (3, 3))
 
             # Classification
-            >> FlattenLayer()
+            >> Flatten()
             >> FCLayer(256, activation="relu")
-            >> DropoutLayer(0.5)
+            >> Dropout(0.5)
             >> FCLayer(128, activation="relu")
-            >> DropoutLayer(0.5)
+            >> Dropout(0.5)
             >> FCLayer(10)
 
             >> Network()

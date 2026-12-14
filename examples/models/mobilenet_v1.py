@@ -4,9 +4,9 @@ import numpy as np
 
 from fashion_mnist import load_fashion_mnist
 from nn.neuroshift import (
-    ConvLayer,
-    DepthwiseSeparableConvLayer,
-    GlobalAveragePoolingLayer,
+    Conv,
+    DepthwiseSeparableConv,
+    GlobalAveragePooling,
     FCLayer
 )
 from nn import Network
@@ -14,13 +14,13 @@ from nn import Network
 
 def train(train_images, train_labels) -> Network:
     network = (
-            ConvLayer(32, (3, 3))
-            >> DepthwiseSeparableConvLayer(64)
-            >> DepthwiseSeparableConvLayer(128, stride=2)
-            >> DepthwiseSeparableConvLayer(128)
-            >> DepthwiseSeparableConvLayer(256, stride=2)
-            >> DepthwiseSeparableConvLayer(256)
-            >> GlobalAveragePoolingLayer()
+            Conv(32, (3, 3))
+            >> DepthwiseSeparableConv(64)
+            >> DepthwiseSeparableConv(128, stride=2)
+            >> DepthwiseSeparableConv(128)
+            >> DepthwiseSeparableConv(256, stride=2)
+            >> DepthwiseSeparableConv(256)
+            >> GlobalAveragePooling()
             >> FCLayer(10)
             >> Network()
             << Network.TrainingConfig(epochs=5, batch_size=32)

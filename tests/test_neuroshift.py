@@ -4,12 +4,12 @@ import pytest
 
 from nn.neuroshift import (
     Network,
-    ConvLayer,
-    MaxPoolingLayer,
-    FlattenLayer,
+    Conv,
+    MaxPooling,
+    Flatten,
     FCLayer,
-    DepthwiseSeparableConvLayer,
-    GlobalAveragePoolingLayer
+    DepthwiseSeparableConv,
+    GlobalAveragePooling
 )
 
 
@@ -29,18 +29,18 @@ def sample_data():
 @pytest.fixture
 def network():
     return (
-        ConvLayer(8, (3, 3))
-        >> MaxPoolingLayer()
-        >> FlattenLayer()
-        >> FCLayer(10)
-        >> Network()
+            Conv(8, (3, 3))
+            >> MaxPooling()
+            >> Flatten()
+            >> FCLayer(10)
+            >> Network()
     )
 
 
 def test_layer_chaining():
-    c1 = ConvLayer(32, (3, 3))
-    p1 = MaxPoolingLayer()
-    f1 = FlattenLayer()
+    c1 = Conv(32, (3, 3))
+    p1 = MaxPooling()
+    f1 = Flatten()
 
     result = c1 >> p1 >> f1
 
@@ -56,7 +56,7 @@ def test_network_creation(network):
 
 
 def test_conv_layer():
-    layer = ConvLayer(32, (3, 3))
+    layer = Conv(32, (3, 3))
 
     assert len(layer.layers) == 3
 
@@ -149,7 +149,7 @@ def test_save_and_load(network, sample_data, tmp_path):
 
 
 def test_depthwise_separable_layer():
-    layer = DepthwiseSeparableConvLayer(64)
+    layer = DepthwiseSeparableConv(64)
 
     model = tf.keras.Sequential(layer.layers)
 
@@ -161,7 +161,7 @@ def test_depthwise_separable_layer():
 
 
 def test_global_average_pooling():
-    layer = GlobalAveragePoolingLayer()
+    layer = GlobalAveragePooling()
 
     model = tf.keras.Sequential(layer.layers)
 
@@ -176,7 +176,7 @@ def test_global_average_pooling():
 
 def test_invalid_layer():
     with pytest.raises(TypeError):
-        ConvLayer(32, (3, 3)) >> 100
+        Conv(32, (3, 3)) >> 100
 
 
 def test_invalid_training_argument(network):

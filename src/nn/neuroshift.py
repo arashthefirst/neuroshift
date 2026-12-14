@@ -93,7 +93,7 @@ class NNLayer:
             return other
 
 
-class ConvLayer(NNLayer):
+class Conv(NNLayer):
     def __init__(self, num_filter: int, kernel_size: tuple[int, int], stride: int = 1,
                  padding: str = "same"):
         super().__init__()
@@ -124,7 +124,7 @@ class ConvLayer(NNLayer):
         return img
 
 
-class MaxPoolingLayer(NNLayer):
+class MaxPooling(NNLayer):
 
     def __init__(self, pool_size: tuple[int, int] = (2, 2), stride: int = 2, padding: str = "valid"):
         super().__init__()
@@ -148,7 +148,7 @@ class FCLayer(NNLayer):
         self.layers.append(self.dense)
 
 
-class DropoutLayer(NNLayer):
+class Dropout(NNLayer):
 
     def __init__(self, rate: float = 0.5):
         super().__init__()
@@ -158,7 +158,7 @@ class DropoutLayer(NNLayer):
         )
 
 
-class DepthwiseSeparableConvLayer(NNLayer):
+class DepthwiseSeparableConv(NNLayer):
 
     def __init__(self, num_filter: int,
                  kernel_size=(3, 3),
@@ -188,7 +188,7 @@ class DepthwiseSeparableConvLayer(NNLayer):
         ]
 
 
-class FlattenLayer(NNLayer):
+class Flatten(NNLayer):
 
     def __init__(self):
         super().__init__()
@@ -196,7 +196,7 @@ class FlattenLayer(NNLayer):
         self.layers.append(self.flatten)
 
 
-class GlobalAveragePoolingLayer(NNLayer):
+class GlobalAveragePooling(NNLayer):
 
     def __init__(self):
         super().__init__()
@@ -206,7 +206,7 @@ class GlobalAveragePoolingLayer(NNLayer):
         )
 
 
-class ResidualLayer(NNLayer):
+class Residual(NNLayer):
 
     def __init__(self, num_filter: int, stride: int = 1):
         super().__init__()
@@ -219,7 +219,7 @@ class ResidualLayer(NNLayer):
         )
 
 
-class BottleneckResidualLayer(NNLayer):
+class BottleneckResidual(NNLayer):
 
     def __init__(
             self,

@@ -9,32 +9,32 @@ MODEL_PATH = "resnet18.keras"
 def train_resnet18(train_images, train_labels) -> Network:
     return (
         # Initial convolution
-        ConvLayer(32, (3, 3))
+            Conv(32, (3, 3))
 
-        # Stage 1
-        >> ResidualLayer(32)
-        >> ResidualLayer(32)
+            # Stage 1
+            >> Residual(32)
+            >> Residual(32)
 
-        # Stage 2
-        >> ResidualLayer(64, stride=2)
-        >> ResidualLayer(64)
+            # Stage 2
+            >> Residual(64, stride=2)
+            >> Residual(64)
 
-        # Stage 3
-        >> ResidualLayer(128, stride=2)
-        >> ResidualLayer(128)
+            # Stage 3
+            >> Residual(128, stride=2)
+            >> Residual(128)
 
-        # Stage 4
-        >> ResidualLayer(256, stride=2)
-        >> ResidualLayer(256)
+            # Stage 4
+            >> Residual(256, stride=2)
+            >> Residual(256)
 
-        # Classification
-        >> GlobalAveragePoolingLayer()
-        >> FCLayer(10)
+            # Classification
+            >> GlobalAveragePooling()
+            >> FCLayer(10)
 
-        >> Network()
-        << Network.TrainingConfig(epochs=5, batch_size=32)
-        << (train_images, train_labels)
-        >> MODEL_PATH
+            >> Network()
+            << Network.TrainingConfig(epochs=5, batch_size=32)
+            << (train_images, train_labels)
+            >> MODEL_PATH
     )
 
 

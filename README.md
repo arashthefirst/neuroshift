@@ -44,25 +44,25 @@ pip install -r requirements-dev.txt
 
 ```python
 from nn.neuroshift import (
-    ConvLayer,
-    MaxPoolingLayer,
-    FlattenLayer,
+    Conv,
+    MaxPooling,
+    Flatten,
     FCLayer,
     Network,
 )
 
 network = (
-    ConvLayer(32, (3, 3))
-    >> MaxPoolingLayer()
-    >> ConvLayer(64, (3, 3))
-    >> MaxPoolingLayer()
-    >> FlattenLayer()
-    >> FCLayer(128, activation="relu")
-    >> FCLayer(10)
-    >> Network()
-    << Network.TrainingConfig(epochs=5, batch_size=32)
-    << (train_images, train_labels)
-    >> "cnn.keras"
+        Conv(32, (3, 3))
+        >> MaxPooling()
+        >> Conv(64, (3, 3))
+        >> MaxPooling()
+        >> Flatten()
+        >> FCLayer(128, activation="relu")
+        >> FCLayer(10)
+        >> Network()
+        << Network.TrainingConfig(epochs=5, batch_size=32)
+        << (train_images, train_labels)
+        >> "cnn.keras"
 )
 ```
 
@@ -136,22 +136,22 @@ Each default configuration creates an independent Adam optimizer and sparse cate
 
 ```python
 from nn.neuroshift import (
-    ConvLayer,
-    ResidualLayer,
-    GlobalAveragePoolingLayer,
+    Conv,
+    Residual,
+    GlobalAveragePooling,
     FCLayer,
     Network,
 )
 
 network = (
-    ConvLayer(32, (3, 3))
-    >> ResidualLayer(32)
-    >> ResidualLayer(32)
-    >> ResidualLayer(64, stride=2)
-    >> ResidualLayer(64)
-    >> GlobalAveragePoolingLayer()
-    >> FCLayer(10)
-    >> Network()
+        Conv(32, (3, 3))
+        >> Residual(32)
+        >> Residual(32)
+        >> Residual(64, stride=2)
+        >> Residual(64)
+        >> GlobalAveragePooling()
+        >> FCLayer(10)
+        >> Network()
 )
 ```
 
