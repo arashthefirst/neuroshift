@@ -13,7 +13,7 @@ model_path = r"C:\alex.keras"
 if Path(model_path).exists():
     network = Network() << model_path
 else:
-    network = train(ALEX_NET, train_images, train_labels, model_path, epochs=10, batch_size=64)
+    network = train(ALEX_NET, train_images, train_labels, model_path, epochs=10, batch_size=64, number_of_classes=10)
 
 up_bnd = 10000
 prediction = network(test_images[:up_bnd])

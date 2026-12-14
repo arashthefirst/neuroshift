@@ -27,20 +27,20 @@ def get_available_models():
     ]
 
 
-def train(model_name, train_images, train_labels, model_path, epochs=5, batch_size=32):
+def train(model_name, train_images, train_labels, model_path, epochs=5, batch_size=32, number_of_classes=10):
     if model_name == ALEX_NET:
-        return alex_net.train(train_images, train_labels, model_path, epochs, batch_size)
+        return alex_net.train(train_images, train_labels, model_path, epochs, batch_size, number_of_classes)
     elif model_name == MOBILE_NET_V1:
-        return mobilenet_v1.train(train_images, train_labels, model_path, epochs, batch_size)
+        return mobilenet_v1.train(train_images, train_labels, model_path, epochs, batch_size, number_of_classes)
     elif model_name == RESNET18:
-        return resnet18.train(train_images, train_labels, model_path, epochs, batch_size)
+        return resnet18.train(train_images, train_labels, model_path, epochs, batch_size, number_of_classes)
     elif model_name == RESNET34:
-        return resnet34.train(train_images, train_labels, model_path, epochs, batch_size)
+        return resnet34.train(train_images, train_labels, model_path, epochs, batch_size, number_of_classes)
     elif model_name == RESNET50:
-        return resnet50.train(train_images, train_labels, model_path, epochs, batch_size)
+        return resnet50.train(train_images, train_labels, model_path, epochs, batch_size, number_of_classes)
     elif model_name == VGG16:
-        return vgg16.train(train_images, train_labels, model_path, epochs, batch_size)
+        return vgg16.train(train_images, train_labels, model_path, epochs, batch_size, number_of_classes)
     elif model_name == VGG19:
-        return vgg19.train(train_images, train_labels, model_path, epochs, batch_size)
+        return vgg19.train(train_images, train_labels, model_path, epochs, batch_size, number_of_classes)
     else:
-        raise ValueError("Invalid model name")
+        raise ValueError(f"Invalid model name selected. Choose one of these: {get_available_models()} ")
