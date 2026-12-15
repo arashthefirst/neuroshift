@@ -1,8 +1,9 @@
-from nn.model.modelfactory import train, ALEX_NET, RESNET50
-from examples.models.fashion_mnist import load_fashion_mnist
 from pathlib import Path
+
 import numpy as np
 
+from examples.models.fashion_mnist import load_fashion_mnist
+from nn.model.modelfactory import train, ALEX_NET
 from nn.neuroshift import Network
 
 (train_images, train_labels), (

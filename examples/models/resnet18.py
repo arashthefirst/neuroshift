@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from nn.neuroshift import *
 from fashion_mnist import load_fashion_mnist
+from nn.neuroshift import *
 
 MODEL_PATH = "resnet18.keras"
 

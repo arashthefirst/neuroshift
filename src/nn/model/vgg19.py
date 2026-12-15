@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from nn.neuroshift import *
 
 MODEL_PATH = "vgg19.keras"
